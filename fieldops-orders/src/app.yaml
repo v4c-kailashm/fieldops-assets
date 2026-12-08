@@ -3,4 +3,4 @@ env:
   - name: DATABRICKS_WAREHOUSE_ID
     valueFrom: warehouse
   - name: ORDERS_TABLE
-    value: gold.fieldops.fct_field_order
+    value: gold.accounting.fct_invoice
