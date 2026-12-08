@@ -1,0 +1,6 @@
+owner: builder-a
+backup: builder-b
+domain: fieldops
+tier: 1
+kind: app
+cost_tag: fieldops-orders
