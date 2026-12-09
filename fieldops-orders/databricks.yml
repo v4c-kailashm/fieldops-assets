@@ -1,0 +1,54 @@
+bundle:
+  name: fieldops-orders
+include:
+  - resources/*.yml
+variables:
+  warehouse_id:
+    description: SQL warehouse for this target
+  citizen_catalog:
+    description: Domain catalog for this target
+  citizen_schema:
+    description: Schema for this project (the project name)
+  app_fieldops-orders:
+    description: App name for this target
+  lakebase_branch:
+    description: Lakebase branch for this target
+  lakebase_database:
+    description: Lakebase database for this target
+targets:
+  staging:
+    mode: production
+    workspace:
+      host: https://dbc-1e7c50c9-d097.cloud.databricks.com
+      root_path: /Workspace/citizen/fieldops/staging/${bundle.name}
+    resources:
+      apps:
+        fieldops-orders:
+          permissions:
+            - level: CAN_USE
+              group_name: sbx-fieldops
+    variables:
+      warehouse_id: 155b39321ad3d9e8
+      citizen_catalog: staging_fieldops
+      citizen_schema: fieldops-orders
+      app_fieldops-orders: fieldops-orders-stg
+      lakebase_branch: projects/fieldops-orders-stg/branches/production
+      lakebase_database: projects/fieldops-orders-stg/branches/production/databases/databricks-postgres
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-a0d6d1a5-df08.cloud.databricks.com
+      root_path: /Workspace/citizen/fieldops/prod/${bundle.name}
+    resources:
+      apps:
+        fieldops-orders:
+          permissions:
+            - level: CAN_USE
+              group_name: fieldops-users
+    variables:
+      warehouse_id: 8a837ab4a465d182
+      citizen_catalog: prod_fieldops
+      citizen_schema: fieldops-orders
+      app_fieldops-orders: fieldops-orders-prod
+      lakebase_branch: projects/fieldops-orders-prod/branches/production
+      lakebase_database: projects/fieldops-orders-prod/branches/production/databases/databricks-postgres
