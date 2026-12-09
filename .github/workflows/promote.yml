@@ -7,9 +7,10 @@ permissions:
   contents: read
 jobs:
   promote:
-    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v1
+    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v2
     with:
-      host: ${{ vars.DATABRICKS_HOST }}
+      host_stg: ${{ vars.DATABRICKS_HOST_STG }}
+      host_prod: ${{ vars.DATABRICKS_HOST_PROD }}
       client_id_stg: ${{ vars.CLIENT_ID_STG }}
       client_id_prod: ${{ vars.CLIENT_ID_PROD }}
     secrets: inherit
