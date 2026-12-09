@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    open-field-orders:
+      display_name: "Open field orders"
+      file_path: ../src/open-field-orders/open-field-orders.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.citizen_catalog}
+      dataset_schema: ${var.citizen_schema}
+      embed_credentials: false
