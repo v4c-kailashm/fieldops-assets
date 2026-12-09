@@ -4,11 +4,10 @@
       "displayName": "Open field orders",
       "name": "open_field_orders",
       "queryLines": [
-        "SELECT site, item, SUM(qty) AS open_qty, COUNT(*) AS open_orders\n",
+        "SELECT site, item, SUM(qty) AS open_qty\n",
         "FROM gold.fieldops.fct_field_order\n",
         "WHERE status = 'OPEN'\n",
-        "GROUP BY site, item\n",
-        "ORDER BY open_qty DESC\n"
+        "GROUP BY site, item\n"
       ]
     }
   ],
@@ -43,10 +42,6 @@
                     {
                       "expression": "`open_qty`",
                       "name": "open_qty"
-                    },
-                    {
-                      "expression": "`open_orders`",
-                      "name": "open_orders"
                     }
                   ]
                 }
@@ -66,10 +61,6 @@
                   {
                     "displayName": "Open Qty",
                     "fieldName": "open_qty"
-                  },
-                  {
-                    "displayName": "Open orders",
-                    "fieldName": "open_orders"
                   }
                 ]
               },
