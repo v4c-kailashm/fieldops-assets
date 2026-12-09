@@ -10,7 +10,8 @@ jobs:
     uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@fix/checkout-and-hosts
     with:
       platform_ref: fix/checkout-and-hosts
-      host: ${{ vars.DATABRICKS_HOST }}
+      host_stg: ${{ vars.DATABRICKS_HOST }}
+      host_prod: ${{ vars.DATABRICKS_HOST }}
       client_id_stg: ${{ vars.CLIENT_ID_STG }}
       client_id_prod: ${{ vars.CLIENT_ID_PROD }}
     secrets: inherit
