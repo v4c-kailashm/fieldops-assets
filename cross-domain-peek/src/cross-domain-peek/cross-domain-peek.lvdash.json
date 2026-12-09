@@ -1,0 +1,72 @@
+{
+  "datasets": [
+    {
+      "displayName": "Cross domain peek",
+      "name": "cross_domain_peek",
+      "queryLines": [
+        "SELECT vendor_id, SUM(amount) AS total\n",
+        "FROM gold.accounting.fct_invoice\n",
+        "GROUP BY vendor_id\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "displayName": "Cross domain peek",
+      "layout": [
+        {
+          "position": {
+            "height": 8,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "tbl",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cross_domain_peek",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "expression": "`vendor_id`",
+                      "name": "vendor_id"
+                    },
+                    {
+                      "expression": "`total`",
+                      "name": "total"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Vendor Id",
+                    "fieldName": "vendor_id"
+                  },
+                  {
+                    "displayName": "Total",
+                    "fieldName": "total"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Accounting totals (should be blocked)"
+              },
+              "version": 1,
+              "widgetType": "table"
+            }
+          }
+        }
+      ],
+      "name": "page1",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}
