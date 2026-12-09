@@ -7,8 +7,9 @@ permissions:
   contents: read
 jobs:
   promote:
-    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v1
+    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@fix/checkout-and-hosts
     with:
+      platform_ref: fix/checkout-and-hosts
       host: ${{ vars.DATABRICKS_HOST }}
       client_id_stg: ${{ vars.CLIENT_ID_STG }}
       client_id_prod: ${{ vars.CLIENT_ID_PROD }}
