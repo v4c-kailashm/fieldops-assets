@@ -1,0 +1,46 @@
+bundle:
+  name: cross-domain-peek
+include:
+  - resources/*.yml
+variables:
+  warehouse_id:
+    description: SQL warehouse for this target
+  citizen_catalog:
+    description: Domain catalog for this target
+  citizen_schema:
+    description: Schema for this project (the project name)
+targets:
+  staging:
+    mode: production
+    run_as:
+      service_principal_name: "19ea7640-5ec2-4a69-8520-55bc03045306"
+    workspace:
+      host: https://dbc-1e7c50c9-d097.cloud.databricks.com
+      root_path: /Workspace/citizen/fieldops/staging/${bundle.name}
+    resources:
+      dashboards:
+        cross-domain-peek:
+          permissions:
+            - level: CAN_RUN
+              group_name: sbx-fieldops
+    variables:
+      warehouse_id: 155b39321ad3d9e8
+      citizen_catalog: staging_fieldops
+      citizen_schema: cross-domain-peek
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: "52db7b9a-3728-4faa-ba32-b65625a02eb9"
+    workspace:
+      host: https://dbc-a0d6d1a5-df08.cloud.databricks.com
+      root_path: /Workspace/citizen/fieldops/prod/${bundle.name}
+    resources:
+      dashboards:
+        cross-domain-peek:
+          permissions:
+            - level: CAN_RUN
+              group_name: fieldops-users
+    variables:
+      warehouse_id: 8a837ab4a465d182
+      citizen_catalog: prod_fieldops
+      citizen_schema: cross-domain-peek
