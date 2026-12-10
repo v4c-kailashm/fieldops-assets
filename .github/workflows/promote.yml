@@ -7,10 +7,10 @@ permissions:
   contents: read
 jobs:
   promote:
-    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v3
+    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v4
     with:
-      staging_host: ${{ vars.DBX_STAGING_HOST }}
+      sandbox_host: ${{ vars.DBX_SANDBOX_HOST }}
+      sandbox_client_id: ${{ vars.DBX_SANDBOX_SP_CLIENT_ID }}
       prod_host: ${{ vars.DBX_PROD_HOST }}
-      staging_client_id: ${{ vars.DBX_STAGING_SP_CLIENT_ID }}
       prod_client_id: ${{ vars.DBX_PROD_SP_CLIENT_ID }}
     secrets: inherit
