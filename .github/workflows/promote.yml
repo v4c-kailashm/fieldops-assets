@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore: ['dev/**']   # the portal's scaffolding commits (dev/<project>/) deploy nothing
 permissions:
   contents: read
 jobs:
