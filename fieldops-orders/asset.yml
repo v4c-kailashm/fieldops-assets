@@ -1,9 +1,0 @@
-owner: vaishnavi.s.borkar@v4c.ai
-backup: kailash.s.malani@v4c.ai
-tester: kailash.s.malani@v4c.ai
-domain: fieldops
-tier: 1
-kind: project
-project: fieldops-orders
-cost_tag: fieldops-fieldops-orders
-lakebase_data: start_empty

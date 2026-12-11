@@ -1,8 +1,0 @@
-command: ["python", "app.py"]
-env:
-  - name: DATABRICKS_WAREHOUSE_ID
-    valueFrom: warehouse
-  - name: LAKEBASE_ENDPOINT
-    valueFrom: postgres
-  - name: ORDERS_TABLE
-    value: gold.fieldops.fct_field_order
